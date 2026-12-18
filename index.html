@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Техническая поддержка</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Техническая поддержка</h1>
+      <p>Внутренний сервис регистрации заявок на обслуживание компьютеров</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Создание заявки</h2>
+      <form id="requestForm">
+        <div class="grid">
+          <label>ФИО пользователя
+            <input id="name" type="text" required>
+          </label>
+          <label>Кабинет
+            <input id="room" type="text">
+          </label>
+          <label>Email
+            <input id="email" type="email" required placeholder="student@example.com">
+          </label>
+          <label>Категория проблемы
+            <select id="category">
+              <option>Не включается компьютер</option>
+              <option>Проблема с Интернетом</option>
+              <option>Принтер</option>
+              <option>Медленная работа ПК</option>
+              <option>Программное обеспечение</option>
+              <option>Другое</option>
+            </select>
+          </label>
+          <label>Приоритет
+            <select id="priority">
+              <option>Низкий</option>
+              <option selected>Средний</option>
+              <option>Высокий</option>
+              <option>Критический</option>
+            </select>
+          </label>
+        </div>
+        <label>Описание проблемы
+          <textarea id="description" rows="5" required placeholder="Опишите возникшую проблему..."></textarea>
+        </label>
+        <button type="submit">Отправить заявку</button>
+        <p id="message" class="message"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-header">
+        <h2>Зарегистрированные заявки</h2>
+        <div class="controls">
+          <input id="search" type="search" placeholder="Поиск по ФИО, категории или описанию">
+          <select id="statusFilter">
+            <option value="all">Все</option>
+            <option value="Новая">Новые</option>
+            <option value="Выполнено">Выполненные</option>
+          </select>
+        </div>
+      </div>
+      <div id="requestsList" class="requests"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
